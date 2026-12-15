@@ -1,0 +1,1240 @@
+/* ==========================================================================
+   M6 咖啡廳官方網站 — 全站共用樣式表 (Retro Bistro 復古歐風摩登小館)
+   ========================================================================== */
+
+:root {
+  /* 核心品牌色票（PRD §3.2） */
+  --color-bg: #FAF6F0;
+  --color-ink: #3B2820;
+  --color-accent: #C87D55;
+
+  /* 衍生層次與框線變數 */
+  --color-ink-muted: rgba(59, 40, 32, 0.72);
+  --color-ink-subtle: rgba(59, 40, 32, 0.52);
+  --color-border: rgba(59, 40, 32, 0.2);
+  --color-border-strong: rgba(59, 40, 32, 0.45);
+  --color-surface: rgba(255, 255, 255, 0.58);
+  --color-surface-warm: rgba(200, 125, 85, 0.08);
+  --color-accent-hover: #B06842;
+  --color-overlay: rgba(59, 40, 32, 0.7);
+  --color-on-accent: #FAF6F0;
+
+  /* 雜誌畫報感字體系統 */
+  --font-serif: "Playfair Display", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* 佈局尺寸與間距 */
+  --container-max: 1200px;
+  --nav-height: 74px;
+  --mobile-cta-height: 68px;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4.25rem;
+  --border-thin: 1px solid var(--color-border);
+  --border-strong: 1px solid var(--color-border-strong);
+  --radius-sm: 3px;
+  --transition-base: 0.25s ease;
+}
+
+/* 基礎重設 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 無障礙焦點框 */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* 版面容器與共用排版 */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.section {
+  padding-block: var(--space-xl);
+  border-bottom: var(--border-thin);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.section-title,
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.page-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+}
+
+/* 按鈕系統 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.65rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+
+.btn-primary,
+.btn-cta {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.btn-dark {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  border-color: var(--color-ink);
+}
+
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ==========================================================================
+   頂部跨頁導覽列 (Navbar)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: rgba(250, 246, 240, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--nav-height);
+  position: relative;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.nav-toggle-bar {
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--color-ink);
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.nav-menu {
+  display: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.45rem 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.nav-cta-desktop {
+  display: none;
+}
+
+/* ==========================================================================
+   Hero 與分頁頂部 Banner
+   ========================================================================== */
+.hero {
+  border-bottom: var(--border-thin);
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hero-issue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--color-ink-muted);
+  border-bottom: var(--border-thin);
+  padding-bottom: 0.5rem;
+  align-self: flex-start;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+}
+
+.hero-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-ink-muted);
+  max-width: 48ch;
+}
+
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: var(--border-thin);
+  font-size: 0.9rem;
+}
+
+.hero-meta-item strong {
+  color: var(--color-accent);
+}
+
+.hero-media {
+  position: relative;
+  border: 1px solid var(--color-border-strong);
+  padding: 0.6rem;
+  background-color: var(--color-surface);
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.media-caption {
+  margin-top: 0.55rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--color-ink-subtle);
+  letter-spacing: 0.06em;
+}
+
+.page-banner {
+  padding-block: var(--space-lg);
+  border-bottom: var(--border-thin);
+  background: linear-gradient(to bottom, var(--color-surface-warm), transparent);
+}
+
+.page-banner-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ==========================================================================
+   招牌大塊蛋糕精選 & 雜誌網格卡片
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.editorial-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: var(--border-thin);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.editorial-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+}
+
+.card-thumb {
+  overflow: hidden;
+  border-bottom: var(--border-thin);
+  background-color: rgba(59, 40, 32, 0.05);
+}
+
+.card-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.editorial-card:hover .card-thumb img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.card-price-row {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: var(--border-thin);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.section-footer-cta {
+  margin-top: var(--space-lg);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   不對稱畫報圖文區塊
+   ========================================================================== */
+.asymmetric-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.framed-photo {
+  border: var(--border-strong);
+  padding: 0.65rem;
+  background-color: var(--color-surface);
+}
+
+.framed-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.editorial-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.editorial-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.editorial-list li {
+  padding-left: 1.35rem;
+  position: relative;
+  color: var(--color-ink-muted);
+}
+
+.editorial-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   必讀店規精華公告卡 (1px 復古框線)
+   ========================================================================== */
+.rules-box {
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  position: relative;
+}
+
+.rules-box::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: var(--border-thin);
+  pointer-events: none;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+
+.rule-item {
+  padding: var(--space-md);
+  border: var(--border-thin);
+  background-color: var(--color-bg);
+}
+
+.rule-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.14em;
+  margin-bottom: 0.35rem;
+}
+
+.rule-item h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+}
+
+.rule-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================================
+   菜單篩選控制列與互動卡片 (services.html)
+   ========================================================================== */
+.menu-controls {
+  padding-block: var(--space-md);
+  border-bottom: var(--border-thin);
+  background-color: var(--color-surface);
+}
+
+.filter-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.filter-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+  margin-right: 0.25rem;
+}
+
+.filter-btn,
+.tag-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background-color: var(--color-bg);
+  border: var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.filter-btn:hover,
+.tag-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-btn.is-active,
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  border-color: var(--color-ink);
+}
+
+.tag-btn.is-active,
+.tag-btn[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.menu-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.menu-card {
+  cursor: pointer;
+}
+
+.menu-card.is-hidden {
+  display: none;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  border-radius: 2px;
+}
+
+.badge-solid {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.empty-state {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  border: var(--border-thin);
+  background-color: var(--color-surface);
+}
+
+.takeout-banner {
+  border: 1px solid var(--color-ink);
+  padding: var(--space-lg);
+  background-color: var(--color-surface-warm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* ==========================================================================
+   空間實景、團隊故事與訂位防呆確認 (team.html)
+   ========================================================================== */
+.team-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.team-pillar {
+  padding: var(--space-md);
+  border: var(--border-thin);
+  background-color: var(--color-surface);
+}
+
+.team-pillar h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.team-pillar p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.92rem;
+}
+
+.space-card {
+  cursor: zoom-in;
+}
+
+.space-card .card-thumb img {
+  aspect-ratio: 3 / 2;
+}
+
+.checklist-panel {
+  max-width: 780px;
+  margin-inline: auto;
+  border: 1px solid var(--color-ink);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+}
+
+.checklist-items {
+  display: grid;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thin);
+  background-color: var(--color-bg);
+  cursor: pointer;
+  transition: border-color var(--transition-base);
+}
+
+.check-row:hover {
+  border-color: var(--color-accent);
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2rem;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  padding-top: var(--space-sm);
+  border-top: var(--border-thin);
+}
+
+.gate-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.gate-hint.is-ready {
+  color: var(--color-accent-hover);
+  font-weight: 600;
+}
+
+.btn-gate.is-locked {
+  background-color: rgba(59, 40, 32, 0.22);
+  border-color: rgba(59, 40, 32, 0.22);
+  color: rgba(59, 40, 32, 0.6);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   門市交通、紙本集點小卡與問卷 (contact.html)
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.info-card {
+  border: var(--border-strong);
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.info-list li {
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-thin);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.map-frame {
+  border: var(--border-strong);
+  padding: 0.5rem;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.map-embed {
+  width: 100%;
+  min-height: 320px;
+  border: 0;
+  flex: 1;
+}
+
+.stamp-card-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  border: 1px solid var(--color-ink);
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+}
+
+.stamp-visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--border-thin);
+}
+
+.stamp-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-block: var(--space-md);
+}
+
+.stamp-slot {
+  aspect-ratio: 1 / 1;
+  border: 1px dashed var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-bg);
+}
+
+.survey-card {
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-surface-warm);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+/* ==========================================================================
+   Modal 燈箱（單品詳情 & 空間大圖預覽）
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(3px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-ink);
+  box-shadow: 0 24px 60px rgba(59, 40, 32, 0.35);
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: var(--border-strong);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.modal-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.modal-details {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.modal-specs {
+  margin: var(--space-xs) 0;
+  padding: var(--space-sm) 0;
+  border-top: var(--border-thin);
+  border-bottom: var(--border-thin);
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.modal-dialog--lightbox {
+  max-width: 900px;
+}
+
+.modal-dialog--lightbox .modal-body {
+  grid-template-columns: 1fr;
+}
+
+.modal-dialog--lightbox .modal-media img {
+  max-height: 68vh;
+}
+
+/* ==========================================================================
+   頁尾 Footer 與手機底部固定浮動 CTA 列
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  padding-top: var(--space-xl);
+  padding-bottom: calc(var(--space-lg) + var(--mobile-cta-height));
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid rgba(250, 246, 240, 0.2);
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.footer-text {
+  margin: 0;
+  color: rgba(250, 246, 240, 0.78);
+  font-size: 0.92rem;
+}
+
+.footer-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.footer-links a {
+  color: rgba(250, 246, 240, 0.88);
+  transition: color var(--transition-base);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  padding-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: 0.82rem;
+  color: rgba(250, 246, 240, 0.65);
+}
+
+.mobile-sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  height: var(--mobile-cta-height);
+  padding: 0.65rem var(--space-md);
+  background-color: rgba(250, 246, 240, 0.97);
+  border-top: 1px solid var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-sticky-cta .btn {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   RWD 斷點 1：手機版強制單欄斷點 (max-width: 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .nav-menu.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--space-md));
+    right: calc(-1 * var(--space-md));
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border-strong);
+    padding: var(--space-md);
+    box-shadow: 0 16px 32px rgba(59, 40, 32, 0.14);
+  }
+
+  .nav-menu.is-open .nav-links {
+    gap: 0.25rem;
+  }
+
+  .nav-menu.is-open .nav-link {
+    display: block;
+    padding-block: 0.65rem;
+    border-bottom: var(--border-thin);
+  }
+}
+
+/* ==========================================================================
+   RWD 斷點 2：平板／桌機斷點 (min-width: 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .nav-links {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .nav-cta-desktop {
+    display: inline-flex;
+  }
+
+  .mobile-sticky-cta {
+    display: none;
+  }
+
+  .site-footer {
+    padding-bottom: var(--space-lg);
+  }
+
+  .card-grid--2,
+  .card-grid--3,
+  .card-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rules-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .team-intro-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-grid,
+  .stamp-card-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .takeout-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .modal-body {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .modal-media img {
+    max-height: none;
+    min-height: 360px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   RWD 斷點 3：寬版雜誌容器斷點 (min-width: 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 1.2fr;
+    gap: var(--space-xl);
+  }
+
+  .asymmetric-split {
+    grid-template-columns: 1.25fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .asymmetric-split--reverse {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .card-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

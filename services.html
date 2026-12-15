@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蛋糕與飲品菜單暨外帶點餐｜M6 咖啡廳</title>
+  <meta name="description" content="M6 咖啡廳完整菜單：約 NT$250 招牌大塊蛋糕（單品即達內用低消）、NT$180–200 義式咖啡與無咖啡因茶飲氣泡飲，支援分類篩選與 LINE 外帶點餐。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="./index.html" class="brand-logo" aria-label="M6 咖啡廳 首頁">
+        <span>M6 COFFEE</span>
+        <span class="brand-sub">Retro Bistro</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="開啟導覽選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <div class="nav-menu" id="primary-nav">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link">首頁</a></li>
+          <li><a href="./team.html" class="nav-link">空間與訂位須知</a></li>
+          <li><a href="./services.html" class="nav-link is-active" aria-current="page">蛋糕與飲品菜單</a></li>
+          <li><a href="./contact.html" class="nav-link">交通與集點問卷</a></li>
+        </ul>
+        <a href="https://inline.app/" target="_blank" rel="noopener noreferrer" class="btn btn-cta nav-cta-desktop">立即訂位</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 菜單頁首與頂部 LINE 外帶導流 -->
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <span class="eyebrow">PATISSERIE &amp; BEVERAGE MENU</span>
+        <h1 class="page-title">大塊蛋糕與手作飲品菜單</h1>
+        <p class="section-lead">
+          所有大塊蛋糕售價皆為 <strong>NT$250</strong>（單點一塊即達每人低消），義式咖啡與無咖啡因飲品皆為 <strong>NT$180–200</strong>。點擊任一餐點卡片可檢視切片份量、甜度與風味細節；外帶或自取請使用 LINE 點餐。
+        </p>
+        <div class="btn-group">
+          <!-- [佔位連結] 請於上線前替換為正式 LINE 點餐網址 -->
+          <a href="https://line.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">LINE 點餐（外帶／自取）</a>
+          <a href="./team.html#booking-checklist" class="btn btn-outline">內用訂位須知</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 原生 JS 即時分類與條件篩選控制列 -->
+    <section class="menu-controls" aria-label="菜單篩選器">
+      <div class="container filter-toolbar">
+        <div class="filter-group" role="group" aria-label="品項分類篩選">
+          <span class="filter-label">分類</span>
+          <button type="button" class="filter-btn is-active" data-filter-category="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter-btn" data-filter-category="cake" aria-pressed="false">大塊蛋糕</button>
+          <button type="button" class="filter-btn" data-filter-category="coffee" aria-pressed="false">義式咖啡</button>
+          <button type="button" class="filter-btn" data-filter-category="caffeine-free" aria-pressed="false">無咖啡因</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="輔助條件篩選">
+          <span class="filter-label">條件</span>
+          <button type="button" class="tag-btn" data-filter-tag="min-spend" aria-pressed="false">單品即達 $250 低消</button>
+          <button type="button" class="tag-btn" data-filter-tag="popular" aria-pressed="false">店內人氣必點</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 菜單卡片網格與 Modal 觸發區 -->
+    <section class="section">
+      <div class="container">
+        <div class="menu-status-bar">
+          <span id="menu-result-count" role="status" aria-live="polite">目前顯示 8 項餐點與飲品</span>
+          <span>※ 蛋糕依現場當日供應為主，不開放預留口味</span>
+        </div>
+
+        <div class="card-grid card-grid--4" id="menu-card-grid">
+          <!-- 大塊蛋糕 1 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="cake"
+            data-category-label="大塊蛋糕"
+            data-tags="min-spend popular"
+            data-title="皇家伯爵茶法式千層"
+            data-price="NT$250"
+            data-portion="高約 8 cm ／ 22 層手工蛋皮厚切單片"
+            data-sweetness="甜度：微甜（3 / 5）"
+            data-image="./img/cake-mille-crepe.jpg"
+            data-description="現煎法式可麗餅皮逐層塗抹伯爵紅茶卡士達與法國動物性鮮奶油，切面挺立且份量十足，佛手柑茶韻清爽優雅，單塊即達低消。">
+            <div class="card-thumb">
+              <img src="./img/cake-mille-crepe.jpg" alt="皇家伯爵茶法式千層蛋糕">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-solid">店內人氣必點</span>
+                <span class="badge">達 $250 低消</span>
+              </div>
+              <h2 class="card-title">皇家伯爵茶法式千層</h2>
+              <p class="card-desc">二十二層薄餅堆疊佛手柑茶香鮮奶油，經典不敗厚切招牌。</p>
+              <div class="card-price-row">
+                <span>大塊蛋糕</span>
+                <span>NT$250</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 大塊蛋糕 2 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="cake"
+            data-category-label="大塊蛋糕"
+            data-tags="min-spend popular"
+            data-title="焦香海鹽流心巴斯克"
+            data-price="NT$250"
+            data-portion="厚切約 220g ／ 單人飽足大塊切片"
+            data-sweetness="甜度：微甜微鹹（2.5 / 5）"
+            data-image="./img/cake-basque.jpg"
+            data-description="嚴選北海道奶油乳酪高溫烘烤，鎖住焦糖化外皮香氣與中心半熟流心乳酪，搭配馬爾頓海鹽片與迷迭香，濃厚卻不厚重。">
+            <div class="card-thumb">
+              <img src="./img/cake-basque.jpg" alt="焦香海鹽流心巴斯克乳酪蛋糕">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-solid">店內人氣必點</span>
+                <span class="badge">達 $250 低消</span>
+              </div>
+              <h2 class="card-title">焦香海鹽流心巴斯克</h2>
+              <p class="card-desc">深焦糖表層包覆濕潤半熟乳酪流心，入口即化帶微鹹尾韻。</p>
+              <div class="card-price-row">
+                <span>大塊蛋糕</span>
+                <span>NT$250</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 大塊蛋糕 3 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="cake"
+            data-category-label="大塊蛋糕"
+            data-tags="min-spend popular"
+            data-title="70% 濃黑巧生乳戚風"
+            data-price="NT$250"
+            data-portion="高約 10 cm ／ 4 層夾心巨無霸切片"
+            data-sweetness="甜度：大人苦甜（2 / 5）"
+            data-image="./img/cake-choco-chiffon.jpg"
+            data-description="濕潤蓬鬆的深黑可可戚風蛋糕體，夾入厚實中澤奶霜，頂部淋滿 70% 法芙娜黑巧克力甘納許與烘焙可可豆碎，適合與好友共享。">
+            <div class="card-thumb">
+              <img src="./img/cake-choco-chiffon.jpg" alt="70% 濃黑巧生乳戚風蛋糕">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-solid">店內人氣必點</span>
+                <span class="badge">達 $250 低消</span>
+              </div>
+              <h2 class="card-title">70% 濃黑巧生乳戚風</h2>
+              <p class="card-desc">高挑四層可可戚風淋上苦甜甘納許，視覺震撼與濃郁可可兼備。</p>
+              <div class="card-price-row">
+                <span>大塊蛋糕</span>
+                <span>NT$250</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 大塊蛋糕 4 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="cake"
+            data-category-label="大塊蛋糕"
+            data-tags="min-spend"
+            data-title="鮮草莓香草卡士達派"
+            data-price="NT$250"
+            data-portion="寬切三角大塊 ／ 約 210g"
+            data-sweetness="甜度：酸甜平衡（3 / 5）"
+            data-image="./img/cake-strawberry-tart.jpg"
+            data-description="手桿奶油酥脆塔皮盛裝慢煮香草莢卡士達醬與輕盈鮮奶油，鋪滿新鮮對切草莓，酸甜果汁剛好中和醇厚奶香。">
+            <div class="card-thumb">
+              <img src="./img/cake-strawberry-tart.jpg" alt="鮮草莓香草卡士達派">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge">達 $250 低消</span>
+              </div>
+              <h2 class="card-title">鮮草莓香草卡士達派</h2>
+              <p class="card-desc">香脆手工派皮結合雙層香草卡士達與鮮甜草莓，最上鏡的下午茶首選。</p>
+              <div class="card-price-row">
+                <span>大塊蛋糕</span>
+                <span>NT$250</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 義式咖啡 1 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="coffee"
+            data-category-label="義式咖啡"
+            data-tags="popular"
+            data-title="M6 經典烘烤堅果拿鐵"
+            data-price="NT$180"
+            data-portion="360 ml（冰／熱皆可提供）"
+            data-sweetness="甜度：無糖（可另附糖漿）"
+            data-image="./img/drink-espresso-latte.jpg"
+            data-description="中深焙配方豆萃取雙份濃縮，帶有烘烤杏仁、焦糖與黑巧克力調性，搭配綿密絲滑小農鮮奶，完美平衡大塊蛋糕的奶香。">
+            <div class="card-thumb">
+              <img src="./img/drink-espresso-latte.jpg" alt="M6 經典烘烤堅果拿鐵">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-solid">店內人氣必點</span>
+              </div>
+              <h2 class="card-title">M6 經典烘烤堅果拿鐵</h2>
+              <p class="card-desc">中深焙雙份義式濃縮揉合綿密鮮奶，堅果與焦糖尾韻迷人。</p>
+              <div class="card-price-row">
+                <span>義式咖啡</span>
+                <span>NT$180</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 義式咖啡 2 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="coffee"
+            data-category-label="義式咖啡"
+            data-tags=""
+            data-title="海鹽烤焦糖歐蕾冰咖啡"
+            data-price="NT$200"
+            data-portion="380 ml（冰飲限定）"
+            data-sweetness="甜度：微甜（2.5 / 5）"
+            data-image="./img/drink-espresso-latte.jpg"
+            data-description="自製法國鹽之花焦糖醬淋入冰牛奶與雙份濃縮咖啡中，上方覆蓋微鹹奶蓋，甜鹹交織宛如液態焦糖布蕾。">
+            <div class="card-thumb">
+              <img src="./img/drink-espresso-latte.jpg" alt="海鹽烤焦糖歐蕾冰咖啡">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge">義式特調</span>
+              </div>
+              <h2 class="card-title">海鹽烤焦糖歐蕾冰咖啡</h2>
+              <p class="card-desc">自熬海鹽焦糖醬遇上冰鎮雙份濃縮，帶出濃郁微鹹焦糖層次。</p>
+              <div class="card-price-row">
+                <span>義式咖啡</span>
+                <span>NT$200</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 無咖啡因 1 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="caffeine-free"
+            data-category-label="無咖啡因茶飲與氣泡飲"
+            data-tags="popular"
+            data-title="粉紅葡萄柚蜜桃氣泡飲"
+            data-price="NT$190"
+            data-portion="400 ml（高腳杯冰飲）"
+            data-sweetness="甜度：清爽微甜（2 / 5）"
+            data-image="./img/drink-sparkling-tea.jpg"
+            data-description="手工熬煮白桃果醬與現切紅寶石葡萄柚注入綿密氣泡水，綴以新鮮迷迭香與薄荷葉，陽光下晶瑩透亮、完全無咖啡因。">
+            <div class="card-thumb">
+              <img src="./img/drink-sparkling-tea.jpg" alt="粉紅葡萄柚蜜桃氣泡飲">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge badge-solid">店內人氣必點</span>
+              </div>
+              <h2 class="card-title">粉紅葡萄柚蜜桃氣泡飲</h2>
+              <p class="card-desc">白桃果香與新鮮葡萄柚片結合氣泡口感，視覺清透解膩。</p>
+              <div class="card-price-row">
+                <span>無咖啡因</span>
+                <span>NT$190</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 無咖啡因 2 -->
+          <article class="editorial-card menu-card" tabindex="0" role="button"
+            data-category="caffeine-free"
+            data-category-label="無咖啡因茶飲與氣泡飲"
+            data-tags=""
+            data-title="洋甘菊香橙花草氣泡茶"
+            data-price="NT$180"
+            data-portion="400 ml（冰／熱皆可選擇）"
+            data-sweetness="甜度：微甜（1.5 / 5）"
+            data-image="./img/drink-sparkling-tea.jpg"
+            data-description="低溫冷萃德國洋甘菊、接骨木花與柳橙果乾，搭配微氣泡或熱壺沖泡，午後不想攝取咖啡因也能優雅配蛋糕。">
+            <div class="card-thumb">
+              <img src="./img/drink-sparkling-tea.jpg" alt="洋甘菊香橙花草氣泡茶">
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="badge">無咖啡因花草茶</span>
+              </div>
+              <h2 class="card-title">洋甘菊香橙花草氣泡茶</h2>
+              <p class="card-desc">洋甘菊與接骨木花交織清新柑橘果香，溫柔舒緩且零咖啡因。</p>
+              <div class="card-price-row">
+                <span>無咖啡因</span>
+                <span>NT$180</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="menu-empty-state" class="empty-state" hidden>
+          <p>找不到同時符合目前篩選條件的餐點或飲品。</p>
+          <button type="button" class="btn btn-outline" id="menu-reset-btn">重設所有篩選條件</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 頁面底部 LINE 外帶點餐導流區 -->
+    <section class="section">
+      <div class="container">
+        <div class="takeout-banner">
+          <div>
+            <span class="eyebrow">TAKEOUT VIA LINE</span>
+            <h2 class="section-title">想直接帶走一塊大蛋糕？</h2>
+            <p class="section-lead">外帶與到店自取免候位，歡迎透過官方 LINE 帳號下單確認當日現有口味與取餐時段。</p>
+          </div>
+          <!-- [佔位連結] 請於上線前替換為正式 LINE 點餐網址 -->
+          <a href="https://line.me/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">LINE 點餐（外帶／自取）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. 單品詳情 Modal 燈箱 -->
+  <div id="item-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-item-title" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-modal-close aria-label="關閉品項詳情">×</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modal-item-img" src="./img/cake-mille-crepe.jpg" alt="">
+        </div>
+        <div class="modal-details">
+          <span id="modal-item-category" class="eyebrow"></span>
+          <h2 id="modal-item-title" class="section-title"></h2>
+          <div id="modal-item-price" style="font-size: 1.25rem; font-weight: 700; color: var(--color-accent);"></div>
+          <div class="modal-specs">
+            <div id="modal-item-portion"></div>
+            <div id="modal-item-sweetness"></div>
+          </div>
+          <p id="modal-item-desc" class="section-lead"></p>
+          <div class="btn-group" style="margin-top: auto; padding-top: 0.75rem;">
+            <a href="https://inline.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">訂位內用吃蛋糕</a>
+            <a href="https://line.me/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LINE 外帶點餐</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-brand">M6 COFFEE</h2>
+          <p class="footer-text">
+            偏重浪漫空間氣氛的復古歐風小館。主打 2～4 人好拍角落與單塊約 NT$250 的手作大塊蛋糕（可折抵低消）。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">SITE MAP</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">首頁（品牌氛圍與店規精華）</a></li>
+            <li><a href="./team.html">空間實景與訂位防呆須知</a></li>
+            <li><a href="./services.html">蛋糕與飲品菜單（即時篩選）</a></li>
+            <li><a href="./contact.html">門市交通、紙本集點與問卷</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">EXTERNAL LINKS</h3>
+          <ul class="footer-links">
+            <li><a href="https://inline.app/" target="_blank" rel="noopener noreferrer">inline 線上訂位（內用座位）</a></li>
+            <li><a href="https://line.me/" target="_blank" rel="noopener noreferrer">LINE 點餐（外帶／自取）</a></li>
+            <li><a href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer">顧客回饋問卷（Google 表單）</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 M6 咖啡廳 M6 Coffee. All rights reserved.</span>
+        <span>每人低消 NT$250（可點蛋糕折抵）｜假日客滿限時 90 分鐘</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-cta">
+    <a href="https://inline.app/" target="_blank" rel="noopener noreferrer" class="btn btn-cta">立即訂位（inline 內用預約）</a>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
